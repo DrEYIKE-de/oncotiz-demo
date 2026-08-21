@@ -1,0 +1,622 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>OnCotiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23F5F5F2%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%2315764C%27/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="OnCotiz">
+<meta name="theme-color" content="#F5F5F2">
+<meta name="description" content="OnCotiz — démonstration. Épargne à engagement adossée à un établissement financier.">
+<meta name="robots" content="noindex">
+
+<style>
+:root{
+  --bg:#F5F5F2; --sf:#FFF; --sf2:#FAFAF8; --hl:#E3E3DE; --hl2:#EEEEEA;
+  --ink:#1A1A17; --ink2:#68685F; --ink3:#9C9C93;
+  --ac:#15764C; --ac-w:#E8F1EC; --on-ac:#FFF; --al:#B1291F; --al-w:#F8E9E7;
+  --f:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; --r:4px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-align:inherit}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.015em}
+p{margin:0}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+
+/* ---------- châssis ---------- */
+#racine{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--sf);position:relative;overflow:hidden}
+@media(min-width:620px){#racine{margin:20px auto;min-height:calc(100% - 40px);border:1px solid var(--hl);border-radius:10px}}
+.tete{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 18px 13px;border-bottom:1px solid var(--hl2);flex:none}
+.tete .hi{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.tete h2{font-size:19px;margin-top:5px}
+.cloche{position:relative;width:33px;height:33px;display:grid;place-items:center;color:var(--ink2);border:1px solid var(--hl);border-radius:var(--r);flex:none}
+.cloche i{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--al);color:#fff;font-size:10px;font-weight:600;font-style:normal;display:grid;place-items:center;padding:0 4px}
+.vues{flex:1;overflow-y:auto;background:var(--bg);-webkit-overflow-scrolling:touch}
+.vue{padding:16px 16px 24px;display:flex;flex-direction:column;gap:13px}
+.vue[hidden]{display:none}
+.blk{background:var(--sf);border:1px solid var(--hl);border-radius:var(--r);padding:15px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.gh h4{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.gh span{font-size:10.5px;color:var(--ink3)}
+
+/* carte caisse */
+.cp{width:100%;background:var(--sf);border:1px solid var(--hl);border-radius:var(--r);padding:17px 15px 14px;display:flex;flex-direction:column;gap:11px}
+.cp-h{display:flex;justify-content:space-between;align-items:baseline}
+.cp-h span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.cp-h em{font-style:normal;font-size:10.5px;color:var(--ac);font-weight:600}
+.cp>b{font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.cp-f{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink2)}
+.bar{height:2px;background:var(--hl);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.frl{font-size:11.5px;color:var(--ink2);padding:0 2px}
+.frl b{font-weight:500;color:var(--ink)}
+.ap{display:flex;align-items:baseline;gap:11px;padding:9px 0;border-bottom:1px solid var(--hl2);font-size:13px}
+.ap:last-of-type{border-bottom:none}
+.ap em{font-style:normal;font-size:10.5px;color:var(--ink3);display:block;margin-top:1px}
+.ap b{margin-left:auto;font-weight:500;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 0;margin-top:7px;border-top:1px solid var(--hl);font-size:13px}
+.tot b{font-size:16px;font-weight:400}
+.tot.sub{border-top:none;padding-top:3px;font-size:12px;color:var(--ink2)}
+.tot.sub b{font-size:12.5px;font-weight:500}
+.tot.sub.al,.tot.sub.al b{color:var(--al)}
+.fete{border-color:var(--ac)}
+.fete .rond{width:32px;height:32px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:grid;place-items:center;margin-bottom:11px}
+.fete h4{font-size:15px;margin-bottom:4px}
+.fete p{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.fl2{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--hl2);font-size:12px;color:var(--ink2)}
+.fl2 b{color:var(--ac);font-weight:500}
+.btn{display:block;width:100%;padding:14px;border-radius:var(--r);background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:500;text-align:center}
+.btn.ac{background:var(--ac);color:var(--on-ac)}
+.btn.g{background:none;color:var(--ink2);border:1px solid var(--hl)}
+.btn.sm{padding:11px;font-size:13px}
+.btn:disabled{opacity:.35}
+.lien{display:block;width:100%;text-align:center;font-size:12.5px;color:var(--ink3);padding:7px}
+.hint{font-size:11px;color:var(--ink3);line-height:1.5}
+
+/* objectifs */
+.goal{background:var(--sf);border:1px solid var(--hl);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.goal .r1{display:flex;gap:10px;align-items:center}
+.goal .ic{width:28px;height:28px;border:1px solid var(--hl);border-radius:var(--r);display:grid;place-items:center;color:var(--ink2);flex:none;font-size:12px}
+.goal h4{font-size:14px;font-weight:500}
+.goal .sub{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.goal .amt{margin-left:auto;text-align:right}
+.goal .amt b{display:block;font-size:14px;font-weight:400}
+.goal .amt span{font-size:10.5px;color:var(--ink3)}
+.goal .verd{font-size:11px;color:var(--ink2)}
+.goal.late .verd{color:var(--al)} .goal.late .bar i{background:var(--al)}
+
+/* compte */
+.cpt{border:1px solid var(--hl);border-radius:var(--r);padding:18px 15px;background:var(--sf)}
+.cpt .v{font-size:34px;font-weight:300;letter-spacing:-.035em;line-height:1;margin:7px 0 5px}
+.cpt .s{font-size:12px;color:var(--ink2)}
+.moy3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.moy{border:1px solid var(--hl);border-radius:var(--r);padding:10px 5px;text-align:center;font-size:10px;color:var(--ink3)}
+.moy b{display:block;font-size:11.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.moy em{font-style:normal;display:block;margin-top:2px}
+.strip{display:flex;align-items:center;gap:11px;width:100%;background:var(--sf);border:1px solid var(--hl);border-radius:var(--r);padding:12px 14px;text-align:left}
+.strip .ic{width:28px;height:28px;border:1px solid var(--hl);border-radius:var(--r);display:grid;place-items:center;color:var(--ink2);flex:none}
+.strip .tx b{display:block;font-size:13px;font-weight:500}
+.strip .tx em{font-style:normal;display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
+.strip .go{margin-left:auto;font-size:11px;color:var(--ink3)}
+.mv{display:flex;align-items:baseline;gap:11px;padding:12px 2px;border-bottom:1px solid var(--hl2);font-size:13px}
+.mv .s{font-size:10.5px;color:var(--ink3);margin-top:1px}
+.mv b{margin-left:auto;font-weight:500;white-space:nowrap}
+.mv b.in{color:var(--ac)} .mv b.out{color:var(--al)}
+
+.solide{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--hl2);background:var(--sf);font-size:9.5px;color:var(--ink3);flex:none}
+.solide b{color:var(--ink2);font-weight:500}
+.onglets{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hl);background:var(--sf);padding:8px 4px calc(8px + env(safe-area-inset-bottom));flex:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink3);font-size:10px;letter-spacing:.05em;padding:5px 2px}
+.tab svg{width:20px;height:20px}
+.tab[aria-selected="true"]{color:var(--ink)} .tab[aria-selected="true"] svg{color:var(--ac)}
+
+/* feuilles et plein écran */
+.voile{position:absolute;inset:0;background:rgba(10,10,8,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.voile.on{opacity:1;pointer-events:auto}
+.feuille{position:absolute;left:0;right:0;bottom:0;z-index:61;background:var(--sf);border-top:1px solid var(--hl);border-radius:10px 10px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(103%);transition:transform .26s ease;display:flex;flex-direction:column;gap:13px;max-height:90%;overflow-y:auto}
+.feuille.on{transform:none}
+.feuille h3{font-size:17px}
+.feuille p{font-size:12.5px;color:var(--ink2)}
+.kv{display:flex;flex-direction:column}
+.kv div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--hl2)}
+.kv div:last-child{border-bottom:none}
+.kv b{color:var(--ink);font-weight:500;white-space:nowrap}
+.pas{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--hl);border-radius:var(--r);padding:10px 13px}
+.pas button{width:34px;height:34px;border:1px solid var(--hl);border-radius:var(--r);font-size:17px;color:var(--ink2);text-align:center}
+.pas button:disabled{opacity:.3}
+.pas .v{text-align:center}
+.pas .v b{display:block;font-size:22px;font-weight:300;letter-spacing:-.03em}
+.pas .v span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.pres{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pre{border:1px solid var(--hl);border-radius:var(--r);padding:8px 2px;font-size:11px;color:var(--ink2);text-align:center}
+.pre[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}
+.saisie{display:flex;align-items:baseline;gap:7px;border-bottom:1.5px solid var(--ink);padding:3px 2px 7px}
+.saisie input{flex:1;border:none;background:none;font:inherit;font-size:29px;font-weight:300;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;padding:0;min-width:0}
+.saisie input:focus{outline:none}
+.saisie span{font-size:17px;color:var(--ink3);font-weight:300}
+.note{border-left:2px solid var(--ac);padding:2px 0 2px 11px;font-size:12px;color:var(--ink2);line-height:1.5}
+.note.al{border-left-color:var(--al)}
+.note b{color:var(--ink);font-weight:500}
+.plein{position:absolute;inset:0;z-index:62;background:var(--sf);padding:26px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s ease;overflow-y:auto}
+.plein.on{transform:none}
+.plein h3{font-size:20px;font-weight:400;margin-top:7px}
+.boite{border:1px solid var(--hl);border-radius:var(--r);margin:11px 0}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--hl2);font-size:12.5px;color:var(--ink2)}
+.li:last-child{border-bottom:none}
+.li b{color:var(--ink);font-weight:500;white-space:nowrap}
+.li b.ok{color:var(--ac)} .li.al b{color:var(--al)}
+.tx{font-size:12.5px;color:var(--ink2);line-height:1.6;margin:9px 0}
+.tx b{color:var(--ink);font-weight:500}
+.ref{font-size:10.5px;color:var(--ink3);line-height:1.5;margin-top:8px}
+.grille{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:9px 0}
+.cel{aspect-ratio:1;border:1px solid var(--hl);border-radius:2px;display:grid;place-items:center;font-size:10px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cel.p{background:var(--ac);border-color:var(--ac);color:var(--on-ac)}
+.cel.m{background:var(--al);border-color:var(--al);color:#fff}
+.cel.j{border-color:var(--al);color:var(--al)}
+.cel.now{border-color:var(--ink);color:var(--ink)}
+.toast{position:absolute;left:14px;right:14px;bottom:88px;z-index:70;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:11px 14px;font-size:12.5px;opacity:0;transform:translateY(8px);transition:all .22s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* bascule démo */
+.bascule{display:flex;border-bottom:1px solid var(--hl2);background:var(--sf2);flex:none;position:sticky;top:0;z-index:50}
+.bascule button{flex:1;padding:9px 6px;color:var(--ink3);font-size:11px;letter-spacing:.06em;text-align:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bascule button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ac)}
+#tdb .retour-app{display:block;width:100%;padding:10px;margin-bottom:16px;border:1px solid var(--hl);border-radius:var(--r);text-align:center;font-size:12px;color:var(--ink2)}
+
+/* tableau de bord */
+#tdb{display:none;max-width:820px;margin:0 auto;padding:44px 18px 40px}
+#tdb.on{display:block}
+#tdb .bandeau{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;padding-bottom:12px;border-bottom:1px solid var(--hl)}
+#tdb .ok{color:var(--ac)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--hl)}
+.kpi .k{padding:15px 16px 15px 0;border-right:1px solid var(--hl)}
+.kpi .k:last-child{border-right:none}
+.kpi .k span{display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.kpi .k b{display:block;font-size:19px;font-weight:300;letter-spacing:-.03em;margin:5px 0 2px}
+.kpi .k em{font-style:normal;font-size:11px;color:var(--ink3)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));border-bottom:1px solid var(--hl)}
+.carte{padding:16px 16px 16px 0;border-right:1px solid var(--hl)}
+.carte:last-child{border-right:none}
+.carte h4{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:10px}
+.sus{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--hl2);font-size:12.5px}
+.sus .p{font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--ink3);margin-top:3px;white-space:nowrap}
+.sus .p.ko{color:var(--al)}
+.sus em{font-style:normal;display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+.graph{display:flex;align-items:flex-end;gap:3px;height:110px;margin:14px 0 24px}
+.graph span{flex:1;background:var(--ac);min-height:2px;position:relative}
+.graph span.hi{background:var(--al)}
+.graph span::after{content:attr(data-s);position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:8px;color:var(--ink3)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+
+
+<div id="racine">
+  <div class="bascule">
+    <button id="v-app" aria-pressed="true">Application</button>
+    <button id="v-tdb" aria-pressed="false">Tableau de bord</button>
+  </div>
+  <div class="tete">
+    <div><div class="hi">Bonjour Christian</div><h2 id="titre">Ma caisse</h2></div>
+    <button class="cloche" id="b-notif" aria-label="Notifications">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 15v-4a6 6 0 1 0-12 0v4l-1.5 2.5h15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      <i id="badge">1</i></button>
+  </div>
+
+  <div class="vues" id="vues">
+    <section class="vue" data-vue="caisse">
+      <button class="cp" id="b-detail">
+        <div class="cp-h"><span>Caisse principale</span><em id="cp-tag">non ouverte</em></div>
+        <b class="n" id="cp-mt">0 F</b>
+        <div class="bar"><i id="cp-bar" style="width:0%"></i></div>
+        <div class="cp-f"><span id="cp-s">Ouvre-la pour commencer</span><span>Détail →</span></div>
+      </button>
+      <p class="frl" id="frl">3 % au retrait, prélevés une seule fois à la sortie.</p>
+
+      <div class="blk" id="ap-blk">
+        <div class="gh"><h4>À couvrir</h4><span id="ap-q">cette semaine</span></div>
+        <div id="ap-list"></div>
+        <div class="tot"><span>Total</span><b class="n" id="ap-tot">0 F</b></div>
+        <div class="tot sub" id="ap-d"><span>Sur ton compte</span><b class="n" id="ap-dispo">0 F</b></div>
+        <button class="btn sm ac" id="ap-go" style="margin-top:12px">Recharger mon compte</button>
+      </div>
+
+      <div class="blk fete" id="fete" hidden>
+        <div class="rond"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h4 id="fete-t">Ta semaine est couverte.</h4>
+        <p id="fete-p">Il n'y a plus rien à faire d'ici lundi.</p>
+        <div class="fl2"><span>Prochaine échéance</span><b id="fete-d">lundi</b></div>
+        <div class="fl2"><span>Semaines tenues d'affilée</span><b id="fete-s">1</b></div>
+      </div>
+
+      <button class="cp" id="b-cred">
+        <div class="cp-h"><span>Le crédit</span><em id="cr-e">0 sur 39</em></div>
+        <p style="font-size:12px;color:var(--ink2);line-height:1.5"><b>39 samedis cotisés sans faute</b>, et ton historique t'ouvre le crédit chez notre partenaire. Un samedi manqué ne remet pas le compteur à zéro : il ne compte pas.</p>
+        <div class="bar"><i id="cr-b" style="width:2%"></i></div>
+      </button>
+
+      <button class="btn" id="b-part"><span id="b-part-tx">Ouvrir ma caisse principale</span></button>
+      <button class="btn g sm" id="b-samedi" hidden>Avancer au samedi suivant</button>
+    </section>
+
+    <section class="vue" data-vue="objectifs" hidden>
+      <p class="lb">3 sur 4 actives · prélevées le dimanche</p>
+      <div class="goal"><div class="r1"><div class="ic">S</div><div><h4>Scolarité</h4><div class="sub">5 000 F / semaine · 1er septembre</div></div><div class="amt"><b class="n">75 000 F</b><span>sur 120 000 F</span></div></div><div class="bar"><i style="width:63%"></i></div><div class="verd">À ce rythme, tu y es le 6 septembre</div></div>
+      <div class="goal"><div class="r1"><div class="ic">L</div><div><h4>Loyer de janvier</h4><div class="sub">25 000 F / mois · 5 janvier</div></div><div class="amt"><b class="n">45 000 F</b><span>sur 150 000 F</span></div></div><div class="bar"><i style="width:30%"></i></div><div class="verd">Dans les temps</div></div>
+      <div class="goal late"><div class="r1"><div class="ic">C</div><div><h4>Commerce — stock</h4><div class="sub">1 500 F / jour · 30 novembre</div></div><div class="amt"><b class="n">32 000 F</b><span>sur 300 000 F</span></div></div><div class="bar"><i style="width:11%"></i></div><div class="verd">Cinq mois de retard sur ta date</div></div>
+      <p class="hint">Quatre au maximum. Minimum 500 F par versement, 2 500 F si le rythme est mensuel.</p>
+    </section>
+
+    <section class="vue" data-vue="compte" hidden>
+      <div class="cpt"><p class="lb">Disponible</p><div class="v n" id="c-solde">0 F</div><div class="s" id="c-tient">Recharge, puis ouvre ta caisse principale.</div></div>
+      <button class="btn ac" id="b-alim">Recharger</button>
+      <div class="blk"><div class="gh"><h4>Par quel moyen</h4><span>envoi gratuit</span></div>
+        <div class="moy3"><div class="moy"><b>MTN MoMo</b>marchand<em>gratuit</em></div><div class="moy"><b>Orange Money</b>marchand<em>gratuit</em></div><div class="moy"><b>Carte</b>diaspora<em>+ 3,5 %</em></div></div></div>
+      <button class="strip" id="b-ou"><span class="ic">⌂</span><span class="tx"><b>Où est mon argent</b><em>Cantonné, à ton nom</em></span><span class="go">Voir</span></button>
+      <button class="strip" id="b-cgu"><span class="ic">§</span><span class="tx"><b>Mon contrat</b><em>Accepté le 18 août 2026, 9 h 41</em></span><span class="go">Voir</span></button>
+      <div class="blk"><div class="gh"><h4>Derniers mouvements</h4><span>relevé opposable</span></div><div id="ledger"></div></div>
+    </section>
+  </div>
+
+  <div class="solide"><span><b>4 312</b> membres</span><span><b>512 400 000 F</b> cantonnés</span><span>rapproché <b>hier 23 h 47</b></span></div>
+  <nav class="onglets">
+    <button class="tab" aria-selected="true" data-tab="caisse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M8 7V5h8v2"/></svg>Caisse</button>
+    <button class="tab" aria-selected="false" data-tab="objectifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>Objectifs</button>
+    <button class="tab" aria-selected="false" data-tab="compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M16 12h3"/></svg>Compte</button>
+  </nav>
+
+  <div class="voile" id="voile"></div>
+
+  <div class="feuille" id="f-ouvrir">
+    <h3>Ouvrir ma caisse principale</h3>
+    <p>Tu ne choisis pas ce que tu verses. Tu choisis ce que tu veux au bout.</p>
+    <div class="pas"><button id="p-moins">−</button><div class="v"><b class="n" id="p-obj">65 000 F</b><span>objectif</span></div><button id="p-plus">+</button></div>
+    <div class="pres" id="p-pres"><button class="pre" data-k="1">32 500</button><button class="pre" data-k="2" aria-pressed="true">65 000</button><button class="pre" data-k="4">130 000</button><button class="pre" data-k="8">260 000</button></div>
+    <div class="kv">
+      <div><span>Chaque samedi</span><b class="n" id="p-mt">5 000 F</b></div>
+      <div><span>Soit</span><b id="p-pt">2 parts de 2 500 F</b></div>
+      <div><span>Pendant</span><b id="p-sd">13 samedis</b></div>
+      <div><span>Tu retireras, frais déduits</span><b class="n" id="p-net">63 050 F</b></div>
+    </div>
+    <p class="note al">Le <b>premier</b> samedi non couvert est gratuit — ton joker. Ensuite <b id="p-am">500 F</b> à chaque fois, le dimanche à 20 h, et le samedi est perdu.</p>
+    <div class="kv"><div><span>Sur ton compte</span><b class="n" id="p-dispo">0 F</b></div><div><span>Il faut au moins</span><b class="n" id="p-min">5 000 F</b></div></div>
+    <p class="hint" id="p-msg">Une caisse ne s'ouvre pas vide : le premier samedi est prélevé tout de suite.</p>
+    <button class="btn ac" id="ok-ouvrir">J'ouvre ma caisse</button>
+    <button class="btn g sm" id="p-rech" hidden>Recharger d'abord</button>
+    <button class="lien" data-fermer>Annuler</button>
+  </div>
+
+  <div class="feuille" id="f-rech">
+    <h3>Recharger mon compte</h3>
+    <p>Tu décides du montant. L'application te dit ce qu'il couvre.</p>
+    <p class="lb">Ordre des prélèvements</p><div class="kv" id="rc-ordre"></div>
+    <p class="lb">Combien tu recharges · minimum 500 F</p>
+    <div class="saisie"><input id="rc-mt" type="text" inputmode="numeric" autocomplete="off" aria-label="Montant"><span>F</span></div>
+    <div class="pres" id="rc-pres"><button class="pre" data-w="1">1 semaine</button><button class="pre" data-w="2">2 semaines</button><button class="pre" data-w="4">4 semaines</button><button class="pre" data-w="0">Tout</button></div>
+    <div class="note" id="rc-couv"></div>
+    <p class="hint">Paiement marchand : gratuit pour toi. Le montant entre en entier sur ton compte.</p>
+    <button class="btn ac" id="ok-rech">Recharger</button>
+    <button class="lien" data-fermer>Annuler</button>
+  </div>
+
+  <div class="feuille" id="f-sauter">
+    <h3>Samedi <span id="sa-d">—</span></h3>
+    <p class="note al">Ton compte ne couvre pas le montant du samedi. Dimanche 20 h, l'amende sera prélevée et le samedi sera perdu.</p>
+    <div class="kv">
+      <div><span>Montant du samedi</span><b class="n" id="sa-mt">0 F</b></div>
+      <div><span>Sur ton compte</span><b class="n" id="sa-di">0 F</b></div>
+      <div><span>Amende de 10 %</span><b class="n" id="sa-am">0 F</b></div>
+      <div id="sa-j"><span>Ton joker</span><b>utilisé cette fois</b></div>
+    </div>
+    <button class="btn ac" id="sa-non">Recharger maintenant</button>
+    <button class="lien" id="sa-oui">Laisser passer le samedi</button>
+  </div>
+
+  <div class="plein" id="detail"><button class="lien" style="text-align:left" id="det-x">← Retour</button>
+    <p class="lb">Caisse principale</p><h3 id="det-h">—</h3>
+    <div class="boite">
+      <div class="li"><span>Ouverte le</span><b id="det-o">—</b></div>
+      <div class="li"><span>Ouverture</span><b id="det-f">—</b></div>
+      <div class="li"><span>Montant du samedi</span><b class="n" id="det-mt">—</b></div>
+      <div class="li"><span>Dans la caisse</span><b class="n" id="det-in">—</b></div>
+      <div class="li"><span>Frais au retrait, 3 %</span><b class="n" id="det-fr">—</b></div>
+      <div class="li"><span>Tu toucheras</span><b class="n ok" id="det-net">—</b></div>
+    </div>
+    <p class="lb">Les samedis</p><div class="grille" id="det-g"></div>
+    <div class="boite">
+      <div class="li"><span>Tenus</span><b id="det-t">—</b></div>
+      <div class="li"><span>Manqués</span><b id="det-m">—</b></div>
+      <div class="li"><span>Amendes prélevées</span><b class="n" id="det-am">—</b></div>
+      <div class="li"><span>Joker</span><b id="det-j">—</b></div>
+    </div>
+    <p class="tx">Sept jours avant l'ouverture, la caisse est gelée : plus rien n'entre, le relevé est figé et c'est lui qui fait foi.</p>
+  </div>
+
+  <div class="plein" id="ou"><button class="lien" style="text-align:left" id="ou-x">← Retour</button>
+    <p class="lb">Sécurité de tes fonds</p><h3>Ton argent n'est pas chez OnCotiz.</h3>
+    <div class="boite">
+      <div class="li"><span>Banque teneuse</span><b>— à nommer —</b></div>
+      <div class="li"><span>Compte de cantonnement</span><b>n° ••• ••• 041</b></div>
+      <div class="li"><span>Cantonné à ton nom</span><b class="n" id="ou-moi">0 F</b></div>
+      <div class="li"><span>Dernier rapprochement</span><b>hier, 23 h 47</b></div>
+    </div>
+    <p class="tx">Les fonds que tu verses <b>restent ta propriété</b>. Ce ne sont pas des dépôts d'OnCotiz. Ils sont logés chez un établissement de crédit, identifiés séparément, et <b>ils ne peuvent pas être saisis par les créanciers d'OnCotiz</b>.</p>
+    <p class="ref">Règlement n° 04/18/CEMAC/UMAC/COBAC relatif aux services de paiement</p>
+    <div class="boite">
+      <div class="li"><span>Membres</span><b class="n">4 312</b></div>
+      <div class="li"><span>Total cantonné</span><b class="n">512 400 000 F</b></div>
+      <div class="li"><span>Écart au dernier rapprochement</span><b class="n ok">0 F</b></div>
+    </div>
+    <p class="tx">OnCotiz ne promet aucun rendement et ne fait pas fructifier ton argent. Il le garde, il le compte, et il te le rend à la date dite.</p>
+  </div>
+
+  <div class="plein" id="cgu"><button class="lien" style="text-align:left" id="cgu-x">← Retour</button>
+    <p class="lb">Contrat · version 1.0</p><h3>Ce que tu as accepté, et quand.</h3>
+    <div class="boite">
+      <div class="li"><span>Accepté le</span><b>18 août 2026, 9 h 41 min 12 s</b></div>
+      <div class="li"><span>Depuis le numéro</span><b>6 77 •• •• 12</b></div>
+      <div class="li"><span>Référence</span><b>CTR-2026-0818-4312</b></div>
+    </div>
+    <p class="lb">Conditions tarifaires</p>
+    <div class="boite">
+      <div class="li"><span>Envoi vers ton compte</span><b>gratuit</b></div>
+      <div class="li"><span>Prélèvement d'une caisse</span><b>gratuit</b></div>
+      <div class="li"><span>Frais au retrait</span><b>3 %</b></div>
+      <div class="li"><span>Recharge minimale</span><b>500 F</b></div>
+    </div>
+    <p class="lb">Pénalités</p>
+    <div class="boite">
+      <div class="li"><span>Premier samedi non couvert</span><b>gratuit — joker</b></div>
+      <div class="li"><span>Samedis suivants</span><b>10 % du montant du jour</b></div>
+      <div class="li"><span>Prélèvement</span><b>dimanche, 20 h</b></div>
+      <div class="li"><span>Rattrapage</span><b>impossible</b></div>
+      <div class="li"><span>Accès au crédit</span><b>39 samedis cotisés</b></div>
+    </div>
+    <p class="tx">Toute modification tarifaire ne s'applique qu'aux caisses ouvertes après son entrée en vigueur — jamais à celles en cours.</p>
+    <p class="ref">Règlement n° 01/20/CEMAC/UMAC/COBAC relatif à la protection des consommateurs</p>
+  </div>
+
+  <div class="plein" id="notif"><button class="lien" style="text-align:left" id="nt-x">← Retour</button>
+    <p class="lb">Notifications</p><h3>Ce qu'il faut savoir</h3><div id="nt-l"></div>
+    <p class="tx">Un SMS ne part que si tu n'as pas ouvert l'application depuis sept jours. Le reçu de débit est celui de MTN : on ne le duplique pas.</p>
+  </div>
+
+  <div class="toast" id="toast"><span id="toast-t"></span></div>
+</div>
+
+<div id="tdb">
+  <button class="retour-app" id="v-app2">← Revenir à l'application</button>
+  <div class="bandeau"><span>Cantonnement — journée du 20 août 2026</span><span class="ok">Rapproché · écart 0 F · 23 h 47</span></div>
+  <div class="kpi">
+    <div class="k"><span>Encours cantonné</span><b class="n">512 400 000 F</b><em>+ 4,1 % sur 30 jours</em></div>
+    <div class="k"><span>Membres</span><b class="n">4 312</b><em>3 908 caisses actives</em></div>
+    <div class="k"><span>Encaissé aujourd'hui</span><b class="n">34 725 000 F</b><em>1 842 opérations</em></div>
+    <div class="k"><span>Décaissé aujourd'hui</span><b class="n">8 900 000 F</b><em>212 ouvertures</em></div>
+  </div>
+  <div class="duo">
+    <div class="carte"><h4>Rapprochement du jour</h4>
+      <div class="li"><span>Mouvements attendus au grand livre</span><b class="n">2 054</b></div>
+      <div class="li"><span>Confirmés par l'opérateur</span><b class="n">2 051</b></div>
+      <div class="li al"><span>En suspens à instruire</span><b class="n">3 · 47 500 F</b></div>
+      <div class="li"><span>Écart de solde</span><b class="n ok">0 F</b></div>
+      <p class="tx" style="font-size:11.5px">Tout paiement non rapproché tombe en compte de suspens et sort ici. Aucun mouvement n'est réputé acquis tant qu'il n'est pas confirmé.</p></div>
+    <div class="carte"><h4>Comptes en suspens</h4>
+      <div class="sus"><span class="p">attente</span><div><b>MoMo ••74</b> · 25 000 F<em>Confirmation MTN non reçue depuis 41 min</em></div></div>
+      <div class="sus"><span class="p">attente</span><div><b>OM ••18</b> · 12 500 F<em>Callback Orange Money manquant</em></div></div>
+      <div class="sus"><span class="p ko">instruire</span><div><b>MoMo ••03</b> · 10 000 F<em>Débit confirmé, aucun compte correspondant</em></div></div>
+      <p class="tx" style="font-size:11.5px">Délai de traitement engagé : 24 heures ouvrées. Registre horodaté, exportable.</p></div>
+  </div>
+  <div class="carte" style="border-right:none;border-bottom:1px solid var(--hl)">
+    <h4>Sorties de trésorerie prévisionnelles — 16 semaines</h4>
+    <p class="tx" style="font-size:11.5px;margin:0">Chaque caisse a une date d'ouverture connue dès son premier versement. Le calendrier est déterministe, pas statistique.</p>
+    <div class="graph" id="graph"></div>
+    <div class="li"><span>Total à décaisser sur 16 semaines</span><b class="n">147 300 000 F</b></div>
+    <div class="li"><span>Semaine la plus chargée</span><b class="n">S+12 · 18 400 000 F</b></div>
+  </div>
+  <div class="duo" style="border-bottom:none">
+    <div class="carte"><h4>Qualité du portefeuille</h4>
+      <div class="li"><span>Cycles menés à terme</span><b class="n ok">71 %</b></div>
+      <div class="li"><span>Samedis tenus, tous membres</span><b class="n ok">88,6 %</b></div>
+      <div class="li al"><span>Échecs de prélèvement</span><b class="n">7,4 %</b></div>
+      <div class="li"><span>Ruptures anticipées</span><b class="n">2,1 %</b></div></div>
+    <div class="carte"><h4>Conformité</h4>
+      <div class="li"><span>KYC palier 1 validés</span><b class="n">4 118 / 4 312</b></div>
+      <div class="li"><span>Réclamations ouvertes</span><b class="n">6</b></div>
+      <div class="li"><span>Délai moyen de traitement</span><b class="n ok">31 h</b></div>
+      <div class="li"><span>Déclarations de soupçon</span><b class="n">0</b></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var VAL=2500, TAUX=.03, PEN=.10, MOIS=3;
+var M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+var E={parts:2,cases:[],solde:0,retenues:0,avance:0,debut:null,fin:null,sem:13,joker:true,serie:0};
+var SEC=[{n:"Scolarité",m:5000,j:1},{n:"Commerce — stock",m:10500,j:2},{n:"Loyer de janvier",m:6250,j:3}];
+var mv=[];
+
+function f(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" F";}
+function $(i){return document.getElementById(i);}
+function d2(d){return J[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()];}
+function mt(){return E.parts*VAL;}
+function amende(){return Math.round(mt()*PEN);}
+function frais(x){return Math.round(x*TAUX);}
+function samSuiv(d,inc){var x=new Date(d),k=(6-x.getDay()+7)%7;if(k===0&&!inc)k=7;x.setDate(x.getDate()+k);return x;}
+function cal(deb){var fin=new Date(deb);fin.setMonth(fin.getMonth()+MOIS);
+  var o=samSuiv(fin,true),s=samSuiv(deb,true),n=0;
+  while(s<o){n++;s=new Date(s);s.setDate(s.getDate()+7);}return{o:o,n:n};}
+function seance(i){var d=samSuiv(new Date(E.debut),true);d.setDate(d.getDate()+i*7);return d;}
+function reste(){return E.sem-E.cases.length;}
+function projete(){return E.solde+reste()*mt();}
+function secTot(){return SEC.reduce(function(a,b){return a+b.m;},0);}
+function besoin(){return (E.debut&&reste()>0?mt():0)+secTot();}
+function ordre(){var l=[];
+  if(E.debut&&reste()>0) l.push({n:"Caisse principale",q:d2(seance(E.cases.length))+" · prioritaire",m:mt()});
+  SEC.slice().sort(function(a,b){return a.j-b.j;}).forEach(function(x){l.push({n:x.n,q:"le dimanche",m:x.m});});
+  return l;}
+
+function rendre(){
+  var faits=E.cases.filter(function(x){return x==="p";}).length;
+  var rates=E.cases.filter(function(x){return x==="m";}).length;
+  if(!E.debut){var c=cal(new Date());
+    $("cp-tag").textContent="non ouverte"; $("cp-mt").textContent="0 F"; $("cp-bar").style.width="0%";
+    $("cp-s").textContent=c.n+" samedis · ouverture le "+d2(c.o);
+    $("frl").textContent="3 % au retrait, prélevés une seule fois à la sortie.";
+    $("b-part-tx").textContent="Ouvrir ma caisse principale"; $("b-samedi").hidden=true;
+  }else{
+    var jr=Math.max(0,Math.ceil((E.fin-new Date())/864e5));
+    $("cp-tag").textContent=jr+" jours"; $("cp-mt").textContent=f(E.solde);
+    $("cp-bar").style.width=Math.round(E.cases.length/E.sem*100)+"%";
+    $("cp-s").textContent=faits+(faits>1?" samedis":" samedi")+" sur "+E.sem+" · prochain "+(reste()>0?d2(seance(E.cases.length)):"—");
+    $("frl").innerHTML="3 % au retrait — tu toucheras <b>"+f(projete()-frais(projete()))+"</b>";
+    $("b-part-tx").textContent="Recharger mon compte"; $("b-samedi").hidden=reste()<=0;
+  }
+  var L=ordre(), tot=L.reduce(function(a,b){return a+b.m;},0), couvert=E.debut&&tot>0&&E.avance>=tot;
+  $("ap-blk").hidden=couvert; $("fete").hidden=!couvert;
+  if(couvert){var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));
+    $("fete-t").textContent=E.serie>1?"Encore une semaine tenue.":"Ta semaine est couverte.";
+    $("fete-p").textContent="Tes "+L.length+" caisses sont servies. Il n'y a plus rien à faire d'ici lundi.";
+    $("fete-d").textContent="lundi "+d.getDate()+" "+M[d.getMonth()];
+    $("fete-s").textContent=E.serie+(E.serie>1?" semaines":" semaine");
+  }else{
+    var C=$("ap-list");C.innerHTML="";
+    L.forEach(function(x,i){var d=document.createElement("div");d.className="ap";
+      d.innerHTML="<div><span>"+(i+1)+". "+x.n+"</span><em>"+x.q+"</em></div><b class='n'>"+f(x.m)+"</b>";C.appendChild(d);});
+    $("ap-q").textContent=L.length+(L.length>1?" caisses, dans cet ordre":" caisse");
+    $("ap-tot").textContent=f(tot); $("ap-dispo").textContent=f(E.avance);
+    $("ap-d").className="tot sub"+(E.avance<tot?" al":"");
+    $("ap-go").textContent="Recharger "+f(Math.max(0,tot-E.avance));
+  }
+  var t39=faits;
+  $("cr-b").style.width=Math.max(2,Math.round(t39/39*100))+"%";
+  $("cr-e").textContent=t39>=39?"crédit ouvert":t39+" sur 39";
+  $("c-solde").textContent=f(E.avance);
+  $("c-tient").textContent=E.debut?(E.avance<mt()?"Il manque "+f(mt()-E.avance)+" pour le prochain samedi.":"De quoi couvrir "+Math.floor(E.avance/mt())+" samedi(s)."):"Recharge, puis ouvre ta caisse principale.";
+  var N=[];
+  if(E.debut&&E.avance<besoin())N.push(["À couvrir cette semaine","Il manque "+f(besoin()-E.avance)+" sur ton compte.",1]);
+  if(E.debut&&E.joker)N.push(["Ton joker est intact","Le premier samedi manqué ne te coûtera rien.",0]);
+  if(!E.debut)N.push(["Ta caisse n'est pas ouverte","Recharge ton compte, puis ouvre-la.",0]);
+  if(rates)N.push([rates+" samedi(s) manqué(s)",f(E.retenues)+" d'amendes prélevées.",1]);
+  $("badge").textContent=N.length; $("badge").style.display=N.length?"grid":"none";
+  $("nt-l").innerHTML=N.map(function(x){return '<div class="boite"><div class="li" style="display:block;border:none"><b style="color:'+(x[2]?"var(--al)":"var(--ink)")+'">'+x[0]+'</b><span style="display:block;margin-top:3px">'+x[1]+'</span></div></div>';}).join("");
+  var Lg=$("ledger");Lg.innerHTML=mv.length?"":"<p class='hint' style='padding:14px 0'>Aucun mouvement.</p>";
+  mv.slice(0,6).forEach(function(x){var d=document.createElement("div");d.className="mv";
+    d.innerHTML="<div><div>"+x.t+"</div><div class='s'>"+x.s+"</div></div><b class='n "+(x.in?"in":x.out?"out":"")+"'>"+(x.in?"+ ":x.out?"− ":"")+f(x.m)+"</b>";Lg.appendChild(d);});
+}
+
+var T=document.querySelectorAll(".tab"), TI={caisse:"Ma caisse",objectifs:"Mes caisses à date",compte:"Mon compte"};
+function aller(n){Array.prototype.forEach.call(T,function(o){o.setAttribute("aria-selected",String(o.dataset.tab===n));});
+  Array.prototype.forEach.call(document.querySelectorAll(".vue"),function(v){v.hidden=v.dataset.vue!==n;});
+  $("titre").textContent=TI[n]; $("vues").scrollTop=0;}
+Array.prototype.forEach.call(T,function(t){t.onclick=function(){aller(t.dataset.tab);};});
+
+var voile=$("voile"), ouv=null;
+function ouvrir(i){ouv=$(i);ouv.classList.add("on");voile.classList.add("on");}
+function fermer(){if(ouv)ouv.classList.remove("on");voile.classList.remove("on");ouv=null;}
+voile.onclick=fermer;
+Array.prototype.forEach.call(document.querySelectorAll("[data-fermer]"),function(b){b.onclick=fermer;});
+[["b-notif","notif","nt-x"],["b-ou","ou","ou-x"],["b-cgu","cgu","cgu-x"],["b-detail","detail","det-x"]].forEach(function(x){
+  $(x[0]).onclick=function(){if(x[1]==="detail")majDet();$(x[1]).classList.add("on");};
+  $(x[2]).onclick=function(){$(x[1]).classList.remove("on");};});
+var tm;function toast(x){$("toast-t").textContent=x;$("toast").classList.add("on");clearTimeout(tm);tm=setTimeout(function(){$("toast").classList.remove("on");},3400);}
+$("b-cred").onclick=function(){var t=E.cases.filter(function(x){return x==="p";}).length;
+  toast(t>=39?"Crédit ouvert.":"Encore "+(39-t)+" samedis cotisés avant le crédit.");};
+
+function majDet(){
+  if(!E.debut){$("det-h").textContent="Pas encore ouverte";$("det-g").innerHTML="";return;}
+  var faits=E.cases.filter(function(x){return x==="p";}).length, rates=E.cases.filter(function(x){return x==="m";}).length;
+  $("det-h").textContent=f(E.solde)+" dans la caisse";
+  $("det-o").textContent=d2(new Date(E.debut)); $("det-f").textContent=d2(E.fin)+" "+E.fin.getFullYear();
+  $("det-mt").textContent=f(mt())+" · "+E.parts+" parts"; $("det-in").textContent=f(E.solde);
+  $("det-fr").textContent="− "+f(frais(projete())); $("det-net").textContent=f(projete()-frais(projete()));
+  $("det-t").textContent=faits+" sur "+E.sem; $("det-m").textContent=rates?String(rates):"aucun";
+  $("det-am").textContent=E.retenues?"− "+f(E.retenues):"0 F"; $("det-j").textContent=E.joker?"intact":"utilisé";
+  var g=$("det-g");g.innerHTML="";
+  for(var i=0;i<E.sem;i++){var c=document.createElement("div"),e=E.cases[i];
+    c.className="cel"+(e==="p"?" p":e==="m"?" m":e==="j"?" j":i===E.cases.length?" now":"");
+    c.textContent=e==="p"?"✓":e==="m"?"✕":e==="j"?"J":String(i+1);g.appendChild(c);}
+}
+
+function majP(){var c=cal(new Date()),obj=E.parts*VAL*c.n;
+  $("p-obj").textContent=f(obj); $("p-mt").textContent=f(mt());
+  $("p-pt").textContent=E.parts+(E.parts>1?" parts":" part")+" de 2 500 F";
+  $("p-sd").textContent=c.n+" samedis"; $("p-net").textContent=f(obj-frais(obj));
+  $("p-am").textContent=f(Math.round(mt()*PEN)); $("p-dispo").textContent=f(E.avance);
+  $("p-min").textContent=f(mt()); $("p-moins").disabled=E.parts<=1;
+  Array.prototype.forEach.call(document.querySelectorAll("#p-pres .pre"),function(x){
+    var k=+x.dataset.k; x.setAttribute("aria-pressed",String(k===E.parts));
+    x.textContent=String(k*VAL*c.n).replace(/\B(?=(\d{3})+(?!\d))/g," ");});
+  var ok=E.avance>=mt(); $("ok-ouvrir").disabled=!ok; $("p-rech").hidden=ok;
+  $("p-msg").textContent=ok?"Le premier samedi est prélevé tout de suite : ta caisse s'ouvre avec de l'argent dedans."
+    :"Il manque "+f(mt()-E.avance)+" sur ton compte. Une caisse ne s'ouvre jamais vide.";}
+$("p-moins").onclick=function(){if(E.parts>1){E.parts--;majP();}};
+$("p-plus").onclick=function(){E.parts++;majP();};
+Array.prototype.forEach.call(document.querySelectorAll("#p-pres .pre"),function(x){x.onclick=function(){E.parts=+x.dataset.k;majP();};});
+$("p-rech").onclick=function(){fermer();setTimeout(function(){aller("compte");ouvrirR();},220);};
+$("ok-ouvrir").onclick=function(){if(E.avance<mt())return;
+  E.debut=new Date();var c=cal(E.debut);E.fin=c.o;E.sem=c.n;
+  E.avance-=mt();E.solde+=mt();E.cases.push("p");E.serie=1;
+  mv.unshift({t:"Ouverture · premier samedi",s:"prélevé sur le compte, sans frais",m:mt()});
+  fermer();rendre();toast("Caisse ouverte · ouverture le "+d2(E.fin));};
+
+function lire(){var v=($("rc-mt").value||"").replace(/[^0-9]/g,"");return v?+v:0;}
+function ecrire(v){$("rc-mt").value=String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+function majR(){var L=ordre(),v=lire(),rest=v,couv=0,manque=0,noms=[];
+  var D=$("rc-ordre");D.innerHTML="";
+  L.forEach(function(x,k){var ok=rest>=x.m;
+    if(ok){rest-=x.m;couv++;}else{manque+=x.m-Math.max(0,rest);rest=0;noms.push(x.n);}
+    var d=document.createElement("div");
+    d.innerHTML="<span>"+(k+1)+". "+x.n+"</span><b class='n'"+(ok?" style='color:var(--ac)'":"")+">"+f(x.m)+"</b>";D.appendChild(d);});
+  var C=$("rc-couv"); $("ok-rech").disabled=v>0&&v<500;
+  if(!v){C.className="note al";C.textContent="Saisis un montant, ou choisis une durée.";}
+  else if(v<500){C.className="note al";C.innerHTML="<b>Minimum 500 F.</b> C'est la cotisation, pas un jeu.";}
+  else if(couv===L.length){var av=Math.floor(rest/(besoin()||1));C.className="note";
+    C.innerHTML="Tout est couvert cette semaine."+(av>0?" Et il te restera de quoi tenir <b>"+av+" semaine"+(av>1?"s":"")+"</b> de plus.":"");}
+  else{C.className="note al";
+    C.innerHTML=(couv===0?"<b>Ne couvre encore aucune caisse.</b>":"Couvre <b>"+couv+" caisse"+(couv>1?"s":"")+" sur "+L.length+"</b>.")+" Il manquera <b>"+f(manque)+"</b> pour "+noms.join(", ")+".";}}
+$("rc-mt").oninput=function(){var p=lire();$("rc-mt").value=p?String(p).replace(/\B(?=(\d{3})+(?!\d))/g," "):"";majR();};
+Array.prototype.forEach.call(document.querySelectorAll("#rc-pres .pre"),function(x){
+  x.onclick=function(){var w=+x.dataset.w;ecrire(w===0?(E.debut?reste()*besoin():besoin()*4):w*besoin());majR();};});
+function ouvrirR(){if(!lire())ecrire(besoin());majR();ouvrir("f-rech");}
+$("b-alim").onclick=ouvrirR;
+$("ap-go").onclick=function(){aller("compte");setTimeout(ouvrirR,120);};
+$("b-part").onclick=function(){if(!E.debut){majP();ouvrir("f-ouvrir");}else{aller("compte");setTimeout(ouvrirR,120);}};
+$("ok-rech").onclick=function(){var m=lire();if(m<500){toast("Minimum 500 F.");return;}
+  E.avance+=m;mv.unshift({t:"Rechargement MTN MoMo",s:"paiement marchand",m:m,in:1});
+  fermer();$("rc-mt").value="";rendre();toast(f(m)+" sur ton compte");};
+
+function majS(){$("sa-mt").textContent=f(mt());$("sa-di").textContent=f(E.avance);
+  $("sa-am").textContent=E.joker?"0 F — joker":"− "+f(amende());
+  $("sa-j").hidden=!E.joker; $("sa-d").textContent=reste()>0?d2(seance(E.cases.length)):"—";}
+$("b-samedi").onclick=function(){
+  if(reste()<=0){toast("Tous les samedis sont passés.");return;}
+  if(E.avance>=mt()){E.avance-=mt();E.solde+=mt();E.cases.push("p");E.serie++;
+    mv.unshift({t:"Samedi "+E.cases.length+" · prélevé sur le compte",s:"mouvement interne, sans frais",m:mt()});
+    rendre();toast("Samedi "+E.cases.length+" réglé · "+E.serie+" semaine"+(E.serie>1?"s":"")+" d'affilée");
+  }else{majS();ouvrir("f-sauter");}};
+$("sa-non").onclick=function(){fermer();setTimeout(function(){aller("compte");ouvrirR();},220);};
+$("sa-oui").onclick=function(){
+  if(E.joker){E.joker=false;E.cases.push("j");E.serie=0;
+    mv.unshift({t:"Samedi "+E.cases.length+" manqué · joker",s:"aucune amende, une seule fois",m:0});
+    fermer();rendre();toast("Joker utilisé · la prochaine fois, "+f(Math.round(mt()*PEN))+".");return;}
+  var r=amende();E.solde=Math.max(0,E.solde-r);E.retenues+=r;E.cases.push("m");E.serie=0;
+  mv.unshift({t:"Samedi "+E.cases.length+" manqué · amende",s:"dimanche 20 h · 10 % du montant du jour",m:r,out:1});
+  fermer();rendre();toast("Samedi manqué · "+f(r)+" d'amende.");};
+
+// bascule application / tableau de bord
+$("v-app").onclick=function(){$("racine").style.display="";$("tdb").classList.remove("on");
+  $("v-app").setAttribute("aria-pressed","true");$("v-tdb").setAttribute("aria-pressed","false");};
+$("v-tdb").onclick=function(){$("racine").style.display="none";$("tdb").classList.add("on");window.scrollTo(0,0);
+  $("v-tdb").setAttribute("aria-pressed","true");$("v-app").setAttribute("aria-pressed","false");};
+$("v-app2").onclick=function(){$("v-app").click();window.scrollTo(0,0);};
+
+(function(){var v=[6.2,7.1,5.8,9.4,8.2,7.7,11.3,9.8,10.6,12.1,9.2,14.4,18.4,11.7,8.9,6.5],mx=Math.max.apply(null,v);
+ $("graph").innerHTML=v.map(function(x,i){return '<span class="'+(x===mx?"hi":"")+'" style="height:'+Math.round(x/mx*100)+'%" data-s="S+'+(i+1)+'"></span>';}).join("");})();
+
+rendre();majP();majR();
+})();
+</script></body></html>
